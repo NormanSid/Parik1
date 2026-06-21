@@ -1,0 +1,102 @@
+﻿<Window x:Class="Parik1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Parik1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <TabControl >
+            <TabItem Header="Прическа" >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+                            <TextBlock Text="Прически">
+                            </TextBlock>
+                            <Button Content="Сортировка цены" Height="20" x:Name="btn_SortPrice" Click="btn_SortPrice_Click">
+                            </Button>
+                        </StackPanel>
+                        <DataGrid x:Name="dg_Hairstyle" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="dg_Hairstyle_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название" Width="*" Binding="{Binding Name}"/>
+                                <DataGridTextColumn Header="Цена" Width="100" Binding="{Binding Price}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <Border Grid.Column="1" BorderThickness="1" BorderBrush="Black" Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="Запись к мастеру">
+                            </TextBlock>
+                            <TextBlock Text="Выбрана прическа">
+                            </TextBlock>
+                            <TextBlock x:Name="tb_SelectedHairstyle">
+                            </TextBlock>
+                            <TextBlock Text="Мастер">
+                            </TextBlock>
+                            <ComboBox x:Name="cb_Masters" DisplayMemberPath="Name" SelectionChanged="cb_Masters_SelectionChanged">
+                            </ComboBox>
+                            <TextBlock Text="Выбора дня для записи">
+                            </TextBlock>
+                            <Calendar x:Name="ca_Calendar" SelectedDatesChanged="ca_Calendar_SelectedDatesChanged">
+                            </Calendar>
+                            <TextBlock Text="Свободное время">
+                            </TextBlock>
+                            <ComboBox x:Name="FreshSlotsForClients" SelectionChanged="FreshSlotsForClients_SelectionChanged">
+                            </ComboBox>
+                            <TextBlock Text="Ваше имя"> 
+                            </TextBlock>
+                            <TextBox x:Name="tb_YourName">
+                            </TextBox>
+                            <Button Content="Записаться" x:Name="btn_order" Click="btn_order_Click">
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Мастера">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200">
+                        </ColumnDefinition>
+                        <ColumnDefinition Width="*">
+                        </ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <DockPanel Grid.Column="0">
+                        <TextBlock Text="Мастера" DockPanel.Dock="Top">
+                        </TextBlock>
+                        <ListBox x:Name="lb_Masters" DisplayMemberPath="Name" SelectionChanged="lb_Masters_SelectionChanged">
+                        </ListBox>
+                    </DockPanel>
+                    <Border Grid.Column="1" BorderThickness="1" BorderBrush="Black" Margin="5">
+                        <StackPanel>
+                            <TextBlock Text="Запись к мастеру">
+                            </TextBlock>
+                            <TextBlock x:Name="tb_NameOfMaster">
+                            </TextBlock>
+                            <TextBlock Text="Дата">
+                            </TextBlock>
+                            <Calendar x:Name="ca_Calendar2" SelectedDatesChanged="ca_Calendar2_SelectedDatesChanged">
+                            </Calendar>
+                            <TextBlock Text="Свобоное время">
+                            </TextBlock>
+                            <ComboBox x:Name="cb_FreeTime">
+                            </ComboBox>
+                            <TextBlock Text="Ваше имя">
+                            </TextBlock>
+                            <TextBox x:Name="tb_MyName">
+                            </TextBox>
+                            <Button Content="Записаться" x:Name="btn_OrderByMaster" Click="btn_OrderByMaster_Click">
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
